@@ -59,7 +59,7 @@ If your agent is Claude Code, there is nothing to do: [`.mcp.json`](.mcp.json) i
 https://app.getcassis.com/mcp/
 ```
 
-No key needed when your client can do a browser sign-in. An agent that cannot open a browser — a Slack bot, a Dust or n8n agent — sends the key as a bearer token instead.
+No key needed when your client can open a browser: you sign in to Cassis as usual, then approve the connection on a consent page. An agent that cannot open a browser — a Slack bot, a Dust or n8n agent — sends the key as a bearer token instead.
 
 ### 5. Add the CI secrets
 
@@ -144,7 +144,7 @@ CI publishes the new version. Merging is the deploy — no console, no separate 
 cassis issues resolve <id>
 ```
 
-`<id>` is in the list your agent printed in loop step 3. The other issues stay open. CLI and MCP read the same queue, so an agent with no browser has the whole loop: read the issue, fix the root cause in these files, prove it with `cassis verify` (format, validation and the eval suite in one command), open the pull request. `--json` on either command gives it parseable output. Merging is the one step it cannot take.
+`<id>` is in the list your agent printed in loop step 3. The command asks you to confirm that the fix is published; `--published` answers up front. The other issues stay open. CLI and MCP read the same queue, and an agent that has a shell prefers the `cassis` CLI over the MCP tools for everything except asking a question and sending feedback. So an agent with no browser has the whole loop: read the issue (`cassis issues list`, `cassis issues show <id>`), fix the root cause in these files, prove it with `cassis verify` (format, validation and the eval suite in one command), open the pull request. `--json` on `issues list` and `issues show` gives it parseable output. Merging is the one step it cannot take.
 
 ## Limits
 
