@@ -80,7 +80,7 @@ Setup is done. Everything below is one conversation with your agent, in your clo
 
 > which sellers are at risk?
 
-**Expect a plan, not a number.** Cassis does not pick a threshold for you. It returns the interpretations "at risk" could mean — low on-time rate, weak reviews, dormancy, combinations — one marked as default, and waits for you to choose.
+**Expect a clarification question.** Cassis asks for the missing definition of "at risk" before writing SQL. Your agent shows you the question and waits for your answer.
 
 ### 2. Answer it yourself
 
@@ -89,7 +89,7 @@ Setup is done. Everything below is one conversation with your agent, in your clo
 **Expect the count in one turn.**
 
 > [!TIP]
-> If the number comes back without your thresholds, your agent approved the earlier plan instead of passing your definition. Have it send the definition as a new question, not as an approval.
+> Have your agent answer the pending clarification with your definition in the same Cassis chat. It should use the `chat_id` and `clarification_id` from the response, or the ready-to-send reply under `next_action`.
 
 The definition now lives in exactly one conversation — this one. The next person gets the same gate, or worse, invents a different threshold and reports a different number. The rest of the loop makes it governed.
 
