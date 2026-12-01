@@ -59,7 +59,7 @@ If your agent is Claude Code, there is nothing to do: [`.mcp.json`](.mcp.json) i
 https://app.getcassis.com/mcp/
 ```
 
-No key needed when your client can do a browser sign-in. An agent that cannot open a browser — a Slack bot, a Dust or n8n agent — sends the key as a bearer token instead.
+No key needed when your client can open a browser: you sign in to Cassis as usual, then approve the connection on a consent page. An agent that cannot open a browser — a Slack bot, a Dust or n8n agent — sends the key as a bearer token instead.
 
 ### 5. Add the CI secrets
 
@@ -80,7 +80,7 @@ Setup is done. Everything below is one conversation with your agent, in your clo
 
 > which sellers are at risk?
 
-**Expect a plan, not a number.** Cassis does not pick a threshold for you. It returns the interpretations "at risk" could mean — low on-time rate, weak reviews, dormancy, combinations — one marked as default, and waits for you to choose.
+**Expect a clarification question.** Cassis asks for the missing definition of "at risk" before writing SQL. Your agent shows you the question and waits for your answer.
 
 ### 2. Answer it yourself
 
@@ -89,7 +89,7 @@ Setup is done. Everything below is one conversation with your agent, in your clo
 **Expect the count in one turn.**
 
 > [!TIP]
-> If the number comes back without your thresholds, your agent approved the earlier plan instead of passing your definition. Have it send the definition as a new question, not as an approval.
+> Have your agent answer the pending clarification with your definition in the same Cassis chat. It should use the `chat_id` and `clarification_id` from the response, or the ready-to-send reply under `next_action`.
 
 The definition now lives in exactly one conversation — this one. The next person gets the same gate, or worse, invents a different threshold and reports a different number. The rest of the loop makes it governed.
 
@@ -144,7 +144,7 @@ CI publishes the new version. Merging is the deploy — no console, no separate 
 cassis issues resolve <id>
 ```
 
-`<id>` is in the list your agent printed in loop step 3. The other issues stay open. CLI and MCP read the same queue, so an agent with no browser has the whole loop: read the issue, fix the root cause in these files, prove it with `cassis verify` (format, validation and the eval suite in one command), open the pull request. `--json` on either command gives it parseable output. Merging is the one step it cannot take.
+`<id>` is in the list your agent printed in loop step 3. The command asks you to confirm that the fix is published; `--published` answers up front. The other issues stay open. CLI and MCP read the same queue, and an agent that has a shell prefers the `cassis` CLI over the MCP tools for everything except asking a question and sending feedback. So an agent with no browser has the whole loop: read the issue (`cassis issues list`, `cassis issues show <id>`), fix the root cause in these files, prove it with `cassis verify` (format, validation and the eval suite in one command), open the pull request. `--json` on `issues list` and `issues show` gives it parseable output. Merging is the one step it cannot take.
 
 ## Limits
 
