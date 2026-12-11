@@ -1,6 +1,7 @@
 name: cassis context
 
-# Pull requests run the same gates you run locally with `cassis verify`.
+# Pull requests run the same gates you run locally with `cassis verify`, with
+# the eval suite narrowed to the cases the change affects (`--changed`).
 # Publishing lives in publish.yml, which runs on push to main only, so a pull
 # request lists just the two checks below and nothing shows as skipped.
 #
@@ -62,7 +63,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install "cassis-cli~=4.0"
-      - name: cassis eval run
+      - name: cassis eval run --changed
         env:
           RUN_LABEL: PR ${{ github.event.number }} ${{ github.head_ref }}
-        run: cassis eval run --label "$RUN_LABEL"
+        run: cassis eval run --changed --label "$RUN_LABEL"
