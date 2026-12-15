@@ -78,7 +78,7 @@ Confirm the published commit with `cassis status`, then close the at-risk issue 
 On a real team, a context change goes through a pull request like code. This repository is wired for it:
 
 1. In your repository settings, add `CASSIS_API_KEY` as an Actions secret and `CASSIS_PROJECT_ID` as an Actions variable.
-2. Commit your change on a branch and open a pull request. [`ontology.yml`](.github/workflows/ontology.yml) validates the change and runs the eval suite against the branch.
+2. Commit your change on a branch and open a pull request. [`ontology.yml`](.github/workflows/ontology.yml) validates the change and runs the eval cases the change affects (`cassis eval run --changed`).
 3. Merge. [`publish.yml`](.github/workflows/publish.yml) publishes the new version. Confirm the published commit with `cassis status`, then resolve the issue with `cassis issues resolve <issue-id> --published`.
 
 With the Cassis GitHub App connected instead, remove `publish.yml` to avoid two publishers. Put `Resolves <issue-id>` in the pull request description: the App closes the issue after the merge publishes.
