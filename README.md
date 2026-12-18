@@ -49,7 +49,7 @@ cassis context pull --project <id>
 git switch -c feat/at-risk-sellers
 ```
 
-`pull` records the project in `cassis/project.yml`, so later commands need no `--project`. An agent with a shell uses the CLI for context work and the MCP server for questions and feedback. `issues list` and `issues show` both accept `--json` for output it can save to a file.
+Review the root `AGENTS.md` section that points coding agents to the context design guide. `pull` records the project in `cassis/project.yml`, so later commands need no `--project`. An agent with a shell uses the CLI for context work and the MCP server for questions and feedback. `issues list` and `issues show` both accept `--json` for output it can save to a file.
 
 Now work with your agent, in your clone:
 
@@ -71,17 +71,17 @@ Back in your agent, **in a new chat** (each chat stays on the version it started
 
 A direct answer, from the shared metric. Every agent connected to this project now gets it.
 
-Confirm the published commit with `cassis status`, then close the at-risk issue with `cassis issues resolve <issue-id> --published`. This starts the saved guard's entry check. A project published by `context upload` does not read `Resolves` mentions in pull requests.
+Confirm the published commit with `cassis status`, then close the at-risk issue with `cassis issues resolve <issue-id> --published`. This direct upload has no pull request description. Follow the command printed by `resolve` to watch the check of the saved case.
 
 ## 3. Ship it through review (optional)
 
 On a real team, a context change goes through a pull request like code. This repository is wired for it:
 
 1. In your repository settings, add `CASSIS_API_KEY` as an Actions secret and `CASSIS_PROJECT_ID` as an Actions variable.
-2. Commit your change on a branch and open a pull request. [`ontology.yml`](.github/workflows/ontology.yml) validates the change and runs the eval cases the change affects (`cassis eval run --changed`).
-3. Merge. [`publish.yml`](.github/workflows/publish.yml) publishes the new version. Confirm the published commit with `cassis status`, then resolve the issue with `cassis issues resolve <issue-id> --published`.
+2. Commit your change on a branch and open a pull request. Put `Resolves <issue-id>` in its description for each issue the change fixes. [`ontology.yml`](.github/workflows/ontology.yml) validates the change and runs the eval cases the change affects (`cassis eval run --changed`).
+3. Merge. [`publish.yml`](.github/workflows/publish.yml) publishes the new version. The upload reads the merged pull request description and resolves matching issues on publication. Confirm the commit with `cassis status` and inspect the checks with `cassis issues show <issue-id>`. If the description was unavailable, resolve the issue manually once you verify the fix is live.
 
-With the Cassis GitHub App connected instead, remove `publish.yml` to avoid two publishers. Put `Resolves <issue-id>` in the pull request description: the App closes the issue after the merge publishes.
+With the Cassis GitHub App connected instead, remove `publish.yml` to avoid two publishers. The App also closes issues named by `Resolves <issue-id>` when it publishes the fix.
 
 ## Your data next
 

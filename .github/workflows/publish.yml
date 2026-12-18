@@ -53,6 +53,9 @@ jobs:
 
   publish:
     name: publish to Cassis
+    permissions:
+      contents: read
+      pull-requests: read
     needs: check
     runs-on: ubuntu-latest
     steps:
@@ -62,4 +65,6 @@ jobs:
           python-version: "3.12"
       - run: pip install "cassis-cli~=4.0"
       - name: cassis context upload
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         run: cassis context upload
